@@ -1,0 +1,160 @@
+/* 1. 기본 초기화 및 폰트 설정 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+#about,
+#menu,
+#reviews {
+    scroll-margin-top: 100px;
+}
+body { 
+    font-family: 'Noto Sans KR', sans-serif; 
+    background-color: #fdfdfb; 
+    color: #333; 
+    line-height: 1.6; 
+    word-break: keep-all; 
+}
+
+/* 2. 레이아웃 공통 */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; gap: 50px; }
+.section { padding: 120px 0; }
+.title { 
+    text-align: center; 
+    font-family: 'Playfair Display', serif; 
+    font-size: 2.8rem; 
+    margin-bottom: 60px; 
+    color: #5a4033; 
+}
+
+/* 3. Header & Navigation */
+header { 
+    height: 80px; 
+    background: rgba(255, 255, 255, 0.8); 
+    backdrop-filter: blur(10px); 
+    border-bottom: 1px solid #eee; 
+    position: sticky; 
+    top: 0; 
+    z-index: 999; 
+}
+.logo { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 2rem; 
+    color: #5a4033; 
+    font-style: italic; 
+    text-decoration: none;
+}
+.nav-links { display: flex; list-style: none; }
+.nav-links li { margin-left: 35px; }
+.nav-links a { 
+    text-decoration: none; 
+    color: #444; 
+    font-weight: 500; 
+    font-size: 1rem; 
+    transition: 0.3s; 
+}
+.nav-links a:hover { color: #b5836a; }
+
+/* 4. Hero Section */
+.hero { 
+    height: 70vh; 
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url('https://images.pexels.com/photos/1233528/pexels-photo-1233528.jpeg?auto=compress&cs=tinysrgb&w=1200');
+    background-size: cover; 
+    background-position: center;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    color: #fff;
+}
+.hero h2 { font-size: 3.5rem; font-family: 'Playfair Display', serif; margin-bottom: 25px; line-height: 1.2; }
+.sub-title { font-size: 0.9rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 15px; display: block; }
+
+/* 5. About Section */
+.about-img { flex: 1; }
+.about-img img { width: 100%; border-radius: 5px; box-shadow: 20px 20px 0 #f4ece9; }
+.about-text { flex: 1; }
+.category-name { color: #b5836a; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+.section-sub-title { font-size: 2.2rem; margin: 15px 0; color: #5a4033; }
+
+/* 6. Menu Grid (3 Columns) */
+.grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; 
+}
+.item-card { 
+    background: #fff; 
+    border-radius: 0px; 
+    overflow: hidden; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.03); 
+    transition: 0.4s; 
+    border: 1px solid #f9f9f9; 
+}
+.item-card:hover { transform: translateY(-15px); box-shadow: 0 25px 50px rgba(0,0,0,0.08); }
+.img-box { height: 280px; background-color: #f0ece9; overflow: hidden; }
+.img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease-in-out; }
+.item-card:hover .img-box img { transform: scale(1.1); }
+.txt-box { padding: 25px 15px; text-align: center; }
+.txt-box h3 { font-size: 1.2rem; margin-bottom: 10px; color: #333; }
+.price { 
+    font-weight: 700; 
+    color: #b5836a; 
+    font-size: 1.1rem; 
+    margin-bottom: 12px; 
+    font-family: 'Playfair Display', serif; 
+}
+.info { font-size: 0.85rem; color: #777; }
+
+/* 7. Infinite Review Slider (30개 이상 리뷰 대응) */
+.review-section { padding: 100px 0; background-color: #f8f5f2; overflow: hidden; }
+.slider-container { width: 100%; overflow: hidden; position: relative; }
+.slider-track { 
+    display: flex; 
+    width: max-content; 
+    animation: scroll 120s linear infinite; /* 리뷰가 많으므로 속도를 약간 늦췄습니다 */
+    gap: 30px; 
+}
+.slider-track:hover { animation-play-state: paused; }
+.review-card { 
+    width: 350px; 
+    flex-shrink: 0; 
+    background: #fff; 
+    padding: 40px; 
+    text-align: center; 
+    border-radius: 5px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02); 
+}
+.stars { color: #b5836a; margin-bottom: 15px; letter-spacing: 2px; }
+.review-text { font-style: italic; color: #555; margin-bottom: 20px; font-size: 1rem; }
+.reviewer { font-weight: 700; font-size: 0.9rem; color: #5a4033; }
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 15px)); } /* 정확히 절반 지점에서 루프 */
+}
+
+/* 8. Footer */
+footer { background: #fff; color: #666; text-align: center; padding: 80px 0; border-top: 1px solid #eee; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #5a4033; margin-bottom: 20px; }
+.sns-icons { margin: 20px 0; font-size: 0.9rem; color: #b5836a; }
+.sns-icons span { cursor: pointer; margin: 0 10px; }
+.copyright { margin-top: 30px; font-size: 0.8rem; opacity: 0.6; }
+
+/* 9. Responsive Media Queries */
+@media (max-width: 1024px) {
+    .grid { gap: 15px; }
+    .txt-box h3 { font-size: 1.1rem; }
+    .hero h2 { font-size: 2.8rem; }
+}
+
+@media (max-width: 640px) {
+    .flex-between { flex-direction: column; text-align: center; }
+    .hero h2 { font-size: 2.2rem; }
+    .grid { grid-template-columns: 1fr; } 
+    .about-img { margin-bottom: 30px; }
+    .img-box { height: 350px; }
+    .section { padding: 80px 0; }
+    .title { font-size: 2.2rem; }
+    .nav-links li { margin: 0 15px; }
+}
